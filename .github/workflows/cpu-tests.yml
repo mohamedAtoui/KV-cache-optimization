@@ -1,0 +1,17 @@
+name: CPU tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.11
+      - run: uv pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+      - run: uv pip install 'numpy<2' 'pandas<3' 'pyarrow<20' 'matplotlib<3.10' seaborn tensorboard pytest tqdm transformers==4.44.2 datasets==2.21.0
+      - run: uv run --no-sync pytest
+      - run: uv run --no-sync python -m kv_bench.packed_benchmark --tiny --output results/tiny.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiny-packed-cache-measurements
+          path: results/tiny.json
