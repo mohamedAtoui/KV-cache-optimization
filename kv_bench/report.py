@@ -26,7 +26,7 @@ def print_table(results: list[StrategyResult]):
 
     header = (
         f"{'Strategy':<25} | {'PPL':>7} | {'ΔPPL':>7} | "
-        f"{'Mem MB':>8} | {'Comp.':>7} | {'Prefill ms':>10}"
+        f"{'Est MB':>8} | {'Comp.':>7} | {'Prefill ms':>10}"
     )
     sep = "-" * len(header)
 
@@ -46,6 +46,7 @@ def print_table(results: list[StrategyResult]):
         )
 
     print(sep)
+    print("KV storage and compression are analytical; quantisation is simulated.")
     print()
 
 
@@ -67,7 +68,8 @@ def save_json(results: list[StrategyResult], path: str):
         })
 
     with open(path, "w") as f:
-        json.dump({"results": data}, f, indent=2)
+        json.dump({"measurement_mode": "quality_simulation",
+                   "kv_storage_mode": "analytical_estimate", "results": data}, f, indent=2)
     logger.info(f"Results saved to {path}")
 
 
@@ -83,7 +85,8 @@ def save_markdown(results: list[StrategyResult], path: str):
 
     lines = [
         "# KV Cache Strategy Benchmark Results\n",
-        "| Strategy | PPL | ΔPPL | Mem MB | Comp. | Prefill ms |",
+        "Quantisation is simulated. KV storage and compression are analytical estimates.\n",
+        "| Strategy | PPL | ΔPPL | Est. KV MB | Comp. | Prefill ms |",
         "|----------|-----|------|--------|-------|------------|",
     ]
 
