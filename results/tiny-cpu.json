@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "measurement_mode": "packed_reference_decode",
+  "limitations": "Full unpack/repack per token; not fused attention. CPU baseline uses FP32.",
+  "config": {
+    "tiny": true,
+    "models": [],
+    "revision": "main",
+    "contexts": [
+      16,
+      32
+    ],
+    "steps": 4,
+    "repeats": 2,
+    "device": "cpu",
+    "seed": 0,
+    "output": "results/tiny-cpu.json",
+    "dtype": "torch.float32"
+  },
+  "environment": {
+    "python": "3.11.14",
+    "torch": "2.2.2",
+    "transformers": "4.44.2",
+    "platform": "macOS-15.0-x86_64-i386-64bit",
+    "device": "cpu",
+    "git_revision": "74bc21faf54373648930670ae4d8ad57e068bab5"
+  },
+  "source_sha256": {
+    "packed_benchmark.py": "0446bb5bb1067e7b5f1f28148bd7cde9f4f19a26868242ad323e623225388129",
+    "packed_cache.py": "59304a0f240088754dbace8ba4df76739c0985ee9abc609b8a8077efd1c3831a"
+  },
+  "models": [
+    {
+      "name": "random-tiny-llama",
+      "resolved_revision": null,
+      "model_config": {
+        "vocab_size": 64,
+        "max_position_embeddings": 36,
+        "hidden_size": 32,
+        "intermediate_size": 64,
+        "num_hidden_layers": 2,
+        "num_attention_heads": 4,
+        "num_key_value_heads": 2,
+        "hidden_act": "silu",
+        "initializer_range": 0.02,
+        "rms_norm_eps": 1e-06,
+        "pretraining_tp": 1,
+        "use_cache": true,
+        "rope_theta": 10000.0,
+        "rope_scaling": null,
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "mlp_bias": false,
+        "return_dict": true,
+        "output_hidden_states": false,
+        "output_attentions": false,
+        "torchscript": false,
+        "torch_dtype": null,
+        "use_bfloat16": false,
+        "tf_legacy_loss": false,
+        "pruned_heads": {},
+        "tie_word_embeddings": false,
+        "chunk_size_feed_forward": 0,
+        "is_encoder_decoder": false,
+        "is_decoder": false,
+        "cross_attention_hidden_size": null,
+        "add_cross_attention": false,
+        "tie_encoder_decoder": false,
+        "max_length": 20,
+        "min_length": 0,
+        "do_sample": false,
+        "early_stopping": false,
+        "num_beams": 1,
+        "num_beam_groups": 1,
+        "diversity_penalty": 0.0,
+        "temperature": 1.0,
+        "top_k": 50,
+        "top_p": 1.0,
+        "typical_p": 1.0,
+        "repetition_penalty": 1.0,
+        "length_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "encoder_no_repeat_ngram_size": 0,
+        "bad_words_ids": null,
+        "num_return_sequences": 1,
+        "output_scores": false,
+        "return_dict_in_generate": false,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": null,
+        "remove_invalid_values": false,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "architectures": null,
+        "finetuning_task": null,
+        "id2label": {
+          "0": "LABEL_0",
+          "1": "LABEL_1"
+        },
+        "label2id": {
+          "LABEL_0": 0,
+          "LABEL_1": 1
+        },
+        "tokenizer_class": null,
+        "prefix": null,
+        "bos_token_id": 1,
+        "pad_token_id": null,
+        "eos_token_id": 2,
+        "sep_token_id": null,
+        "decoder_start_token_id": null,
+        "task_specific_params": null,
+        "problem_type": null,
+        "_name_or_path": "",
+        "transformers_version": "4.44.2",
+        "model_type": "llama"
+      },
+      "measurements": [
+        {
+          "context": 16,
+          "repeat": 0,
+          "input_sha256": "1319db442549cfb31fcc8f7be4b24a4e7851465c0dcce913f7ff208525b3059a",
+          "bits": 16,
+          "prefill_ms": 1.5566929941996932,
+          "decode_ms_per_token": [
+            1.285223988816142,
+            1.224873005412519,
+            1.2089379888493568,
+            1.2184990046080202
+          ],
+          "decode_tokens_per_second": 810.1210057441223,
+          "prefill_cache_storage_bytes": 4096,
+          "final_cache_storage_bytes": 5120,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 16,
+          "repeat": 1,
+          "input_sha256": "1319db442549cfb31fcc8f7be4b24a4e7851465c0dcce913f7ff208525b3059a",
+          "bits": 16,
+          "prefill_ms": 1.6450660186819732,
+          "decode_ms_per_token": [
+            1.2667189876083285,
+            1.2217879993841052,
+            1.2017870030831546,
+            1.2155250005889684
+          ],
+          "decode_tokens_per_second": 815.3582526407376,
+          "prefill_cache_storage_bytes": 4096,
+          "final_cache_storage_bytes": 5120,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 16,
+          "repeat": 0,
+          "input_sha256": "1319db442549cfb31fcc8f7be4b24a4e7851465c0dcce913f7ff208525b3059a",
+          "bits": 8,
+          "prefill_ms": 2.1125340135768056,
+          "decode_ms_per_token": [
+            1.7887850117404014,
+            1.6757109842728823,
+            1.6872939886525273,
+            1.6659479879308492
+          ],
+          "decode_tokens_per_second": 586.7048595997195,
+          "prefill_cache_storage_bytes": 1536,
+          "final_cache_storage_bytes": 1920,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 16,
+          "repeat": 1,
+          "input_sha256": "1319db442549cfb31fcc8f7be4b24a4e7851465c0dcce913f7ff208525b3059a",
+          "bits": 8,
+          "prefill_ms": 2.287575014634058,
+          "decode_ms_per_token": [
+            1.9087049877271056,
+            1.8386829760856926,
+            1.772574003553018,
+            1.7700309981592
+          ],
+          "decode_tokens_per_second": 548.6973744578812,
+          "prefill_cache_storage_bytes": 1536,
+          "final_cache_storage_bytes": 1920,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 16,
+          "repeat": 0,
+          "input_sha256": "1319db442549cfb31fcc8f7be4b24a4e7851465c0dcce913f7ff208525b3059a",
+          "bits": 4,
+          "prefill_ms": 2.117863012244925,
+          "decode_ms_per_token": [
+            2.0323699864093214,
+            2.0520969992503524,
+            2.0069119927939028,
+            2.0187069894745946
+          ],
+          "decode_tokens_per_second": 493.21302089993173,
+          "prefill_cache_storage_bytes": 1024,
+          "final_cache_storage_bytes": 1280,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 16,
+          "repeat": 1,
+          "input_sha256": "1319db442549cfb31fcc8f7be4b24a4e7851465c0dcce913f7ff208525b3059a",
+          "bits": 4,
+          "prefill_ms": 13.604418985778466,
+          "decode_ms_per_token": [
+            17.882958985865116,
+            2.780667011393234,
+            2.017778024310246,
+            2.0377890032250434
+          ],
+          "decode_tokens_per_second": 161.81758020935203,
+          "prefill_cache_storage_bytes": 1024,
+          "final_cache_storage_bytes": 1280,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 32,
+          "repeat": 0,
+          "input_sha256": "880f772d7f13560239c94689f41ab53d15b01bedfbf34b3a19c19df00b2ed11a",
+          "bits": 16,
+          "prefill_ms": 1.6331810038536787,
+          "decode_ms_per_token": [
+            1.2957349827047437,
+            1.2743280094582587,
+            1.2564480130095035,
+            1.2710430019069463
+          ],
+          "decode_tokens_per_second": 784.6900679119484,
+          "prefill_cache_storage_bytes": 8192,
+          "final_cache_storage_bytes": 9216,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 32,
+          "repeat": 1,
+          "input_sha256": "880f772d7f13560239c94689f41ab53d15b01bedfbf34b3a19c19df00b2ed11a",
+          "bits": 16,
+          "prefill_ms": 1.6300179995596409,
+          "decode_ms_per_token": [
+            1.2817799870390445,
+            1.226029999088496,
+            1.2143630010541528,
+            1.226861000759527
+          ],
+          "decode_tokens_per_second": 808.2385390252664,
+          "prefill_cache_storage_bytes": 8192,
+          "final_cache_storage_bytes": 9216,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 32,
+          "repeat": 0,
+          "input_sha256": "880f772d7f13560239c94689f41ab53d15b01bedfbf34b3a19c19df00b2ed11a",
+          "bits": 8,
+          "prefill_ms": 1.9673900096677244,
+          "decode_ms_per_token": [
+            1.594869012478739,
+            1.5385409933514893,
+            1.4988699986133724,
+            1.436619000742212
+          ],
+          "decode_tokens_per_second": 659.0981323930487,
+          "prefill_cache_storage_bytes": 3072,
+          "final_cache_storage_bytes": 3456,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 32,
+          "repeat": 1,
+          "input_sha256": "880f772d7f13560239c94689f41ab53d15b01bedfbf34b3a19c19df00b2ed11a",
+          "bits": 8,
+          "prefill_ms": 1.95251900004223,
+          "decode_ms_per_token": [
+            1.5854719968046993,
+            1.5268319984897971,
+            1.5327889996115118,
+            1.51786400238052
+          ],
+          "decode_tokens_per_second": 649.0390898007481,
+          "prefill_cache_storage_bytes": 3072,
+          "final_cache_storage_bytes": 3456,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 32,
+          "repeat": 0,
+          "input_sha256": "880f772d7f13560239c94689f41ab53d15b01bedfbf34b3a19c19df00b2ed11a",
+          "bits": 4,
+          "prefill_ms": 2.118214004440233,
+          "decode_ms_per_token": [
+            2.0105940056964755,
+            1.978724991204217,
+            1.9718710100278258,
+            1.971696998225525
+          ],
+          "decode_tokens_per_second": 504.23004858145293,
+          "prefill_cache_storage_bytes": 2048,
+          "final_cache_storage_bytes": 2304,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        },
+        {
+          "context": 32,
+          "repeat": 1,
+          "input_sha256": "880f772d7f13560239c94689f41ab53d15b01bedfbf34b3a19c19df00b2ed11a",
+          "bits": 4,
+          "prefill_ms": 2.134540001861751,
+          "decode_ms_per_token": [
+            2.3003609967418015,
+            1.9911650160793215,
+            2.0041090028826147,
+            1.9188389996998012
+          ],
+          "decode_tokens_per_second": 486.9453591915098,
+          "prefill_cache_storage_bytes": 2048,
+          "final_cache_storage_bytes": 2304,
+          "cuda_peak_allocated_bytes": null,
+          "generated_token_ids": [
+            15,
+            60,
+            33,
+            40
+          ]
+        }
+      ]
+    }
+  ]
+}
